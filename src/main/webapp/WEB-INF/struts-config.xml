@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+  "-//Apache Software Foundation//DTD Struts Configuration 1.2//EN"
+  "http://struts.apache.org/dtds/struts-config_1_2.dtd">
+
+<struts-config>
+
+  <form-beans>
+    <form-bean name="loginForm" type="com.meridianaero.sqp.form.LoginForm"/>
+    <form-bean name="escapeSearchForm" type="com.meridianaero.sqp.form.EscapeSearchForm"/>
+    <form-bean name="reportUploadForm" type="com.meridianaero.sqp.form.ReportUploadForm"/>
+  </form-beans>
+
+  <action-mappings>
+    <action path="/login"
+            type="com.meridianaero.sqp.action.LoginAction"
+            name="loginForm"
+            scope="request"
+            input="/login.jsp"
+            validate="true">
+      <forward name="success" path="/escapeSearch.do"/>
+      <forward name="failure" path="/login.jsp"/>
+    </action>
+
+    <action path="/escapeSearch"
+            type="com.meridianaero.sqp.action.EscapeSearchAction"
+            name="escapeSearchForm"
+            scope="request"
+            input="/escapeSearch.jsp">
+      <forward name="success" path="/escapeSearch.jsp"/>
+    </action>
+
+    <action path="/escapeDetail"
+            type="com.meridianaero.sqp.action.EscapeDetailAction"
+            scope="request">
+      <forward name="success" path="/escapeDetail.jsp"/>
+      <forward name="notfound" path="/escapeSearch.jsp"/>
+    </action>
+
+    <action path="/reportUpload"
+            type="com.meridianaero.sqp.action.ReportUploadAction"
+            name="reportUploadForm"
+            scope="request"
+            input="/reportUpload.jsp"
+            validate="true">
+      <forward name="success" path="/escapeDetail.do"/>
+      <forward name="failure" path="/reportUpload.jsp"/>
+    </action>
+
+    <action path="/nightlyExport"
+            type="com.meridianaero.sqp.action.NightlyExportAction"
+            scope="request">
+      <forward name="success" path="/escapeSearch.jsp"/>
+    </action>
+  </action-mappings>
+
+  <message-resources parameter="ApplicationResources"/>
+
+</struts-config>
