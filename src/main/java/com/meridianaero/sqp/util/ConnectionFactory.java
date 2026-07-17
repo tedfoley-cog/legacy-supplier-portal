@@ -24,7 +24,7 @@ public final class ConnectionFactory {
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(
-            AppConfig.DB_URL, AppConfig.DB_USER, AppConfig.DB_PASSWORD);
+            AppConfig.getDbUrl(), AppConfig.getDbUser(), AppConfig.getDbPassword());
     }
 
     public static void closeQuietly(Connection conn) {

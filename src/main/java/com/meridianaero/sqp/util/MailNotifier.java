@@ -22,12 +22,12 @@ public final class MailNotifier {
 
     public static void notifySqeOnDuty(String subject, String body) {
         Properties props = new Properties();
-        props.put("mail.smtp.host", AppConfig.SMTP_HOST);
-        props.put("mail.smtp.port", String.valueOf(AppConfig.SMTP_PORT));
+        props.put("mail.smtp.host", AppConfig.getSmtpHost());
+        props.put("mail.smtp.port", String.valueOf(AppConfig.getSmtpPort()));
         try {
             Session session = Session.getInstance(props);
             MimeMessage message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(AppConfig.MAIL_FROM));
+            message.setFrom(new InternetAddress(AppConfig.getMailFrom()));
             message.setRecipient(Message.RecipientType.TO, new InternetAddress(SQE_ON_DUTY));
             message.setSubject(subject);
             message.setText(body);

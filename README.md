@@ -13,6 +13,19 @@ development 2006; last major release 2.4 (2014).
 - MySQL 5.5 (`dc1-mysql-prd03`, schema `sqp_prod`)
 - Deployed on `dc1-tomcat-app02.corp.meridianaero.com`
 
+## Configuration
+
+All runtime configuration is resolved from environment variables (or JVM
+system properties), with the former DC1 values as defaults — see
+`src/main/java/com/meridianaero/sqp/util/AppConfig.java` for the full list
+(`SQP_DB_URL`, `SQP_DB_USER`, `SQP_SMTP_HOST`, `SQP_SMTP_PORT`,
+`SQP_MAIL_FROM`, `SQP_EXPORT_DIR`, `SQP_UPLOAD_DIR`,
+`SQP_SUPPLIER_MASTER_WSDL`).
+
+`SQP_DB_PASSWORD` is **required** and has no default: it must be supplied
+from a secrets manager / environment injection. The previously committed
+`sqp_app` password has been removed from source and must be rotated.
+
 ## Build
 
 ```

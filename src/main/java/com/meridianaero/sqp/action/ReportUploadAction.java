@@ -31,7 +31,7 @@ public class ReportUploadAction extends Action {
         ReportUploadForm uploadForm = (ReportUploadForm) form;
         FormFile file = uploadForm.getReportFile();
 
-        File targetDir = new File(AppConfig.UPLOAD_DIR, uploadForm.getEscapeId());
+        File targetDir = new File(AppConfig.getUploadDir(), uploadForm.getEscapeId());
         if (!targetDir.exists()) {
             targetDir.mkdirs();
         }
