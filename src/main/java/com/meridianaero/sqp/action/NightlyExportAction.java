@@ -36,7 +36,7 @@ public class NightlyExportAction extends Action {
 
         List<QualityEscape> open = escapeDAO.search(null, "OPEN");
 
-        String fileName = AppConfig.EXPORT_DIR + "/SQP_OPEN_" + STAMP.format(new Date()) + ".csv";
+        String fileName = AppConfig.getExportDir() + "/SQP_OPEN_" + STAMP.format(new Date()) + ".csv";
         PrintWriter writer = new PrintWriter(new FileWriter(fileName));
         try {
             writer.println("ESCAPE_ID,SUPPLIER_CODE,PART_NUMBER,NC_CODE,SEVERITY,REPORTED_DATE");

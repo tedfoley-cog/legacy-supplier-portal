@@ -1,9 +1,9 @@
 package com.meridianaero.sqp.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,8 +13,7 @@ import com.meridianaero.sqp.model.QualityEscape;
 import com.meridianaero.sqp.util.ConnectionFactory;
 
 /**
- * Data access for quality escapes. SQL is assembled by string
- * concatenation, matching the style of the original 2006 codebase.
+ * Data access for quality escapes.
  */
 public class EscapeDAO {
 
@@ -25,11 +24,14 @@ public class EscapeDAO {
             "SELECT escape_id, supplier_code, supplier_name, part_number, nc_code, "
             + "description, severity, status, reported_date, reported_by, car_number "
             + "FROM quality_escape WHERE 1=1");
+        List<String> params = new ArrayList<String>();
         if (supplierCode != null && supplierCode.length() > 0) {
-            sql.append(" AND supplier_code = '").append(supplierCode).append("'");
+            sql.append(" AND supplier_code = ?");
+            params.add(supplierCode);
         }
         if (status != null && status.length() > 0) {
-            sql.append(" AND status = '").append(status).append("'");
+            sql.append(" AND status = ?");
+            params.add(status);
         }
         sql.append(" ORDER BY reported_date DESC");
 
@@ -37,8 +39,11 @@ public class EscapeDAO {
         List<QualityEscape> results = new ArrayList<QualityEscape>();
         try {
             conn = ConnectionFactory.getConnection();
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql.toString());
+            PreparedStatement stmt = conn.prepareStatement(sql.toString());
+            for (int i = 0; i < params.size(); i++) {
+                stmt.setString(i + 1, params.get(i));
+            }
+            ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
                 results.add(mapRow(rs));
             }
@@ -54,12 +59,13 @@ public class EscapeDAO {
     public QualityEscape findById(long escapeId) throws SQLException {
         String sql = "SELECT escape_id, supplier_code, supplier_name, part_number, nc_code, "
             + "description, severity, status, reported_date, reported_by, car_number "
-            + "FROM quality_escape WHERE escape_id = " + escapeId;
+            + "FROM quality_escape WHERE escape_id = ?";
         Connection conn = null;
         try {
             conn = ConnectionFactory.getConnection();
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setLong(1, escapeId);
+            ResultSet rs = stmt.executeQuery();
             QualityEscape escape = rs.next() ? mapRow(rs) : null;
             rs.close();
             stmt.close();

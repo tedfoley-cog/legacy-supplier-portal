@@ -1,8 +1,8 @@
 package com.meridianaero.sqp.action;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -26,15 +26,16 @@ public class LoginAction extends Action {
         LoginForm loginForm = (LoginForm) form;
 
         // Passwords are stored as unsalted MD5, scheme unchanged since go-live.
-        String sql = "SELECT user_id FROM app_user WHERE username = '"
-            + loginForm.getUsername() + "' AND password_md5 = MD5('"
-            + loginForm.getPassword() + "')";
+        String sql = "SELECT user_id FROM app_user WHERE username = ?"
+            + " AND password_md5 = MD5(?)";
 
         Connection conn = null;
         try {
             conn = ConnectionFactory.getConnection();
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, loginForm.getUsername());
+            stmt.setString(2, loginForm.getPassword());
+            ResultSet rs = stmt.executeQuery();
             boolean valid = rs.next();
             rs.close();
             stmt.close();
